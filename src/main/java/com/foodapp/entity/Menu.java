@@ -1,6 +1,7 @@
 package com.foodapp.entity;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.DialectOverride;
 
 import java.math.BigDecimal;
 
@@ -12,6 +13,8 @@ public class Menu {
     private BigDecimal price;
     private String name;
     private int stock;
+    @Version
+    private Long version;
     @ManyToOne
     @JoinColumn(name="restaurant_id")
     private Restaurant restaurant;

@@ -6,7 +6,7 @@ public class MenuRespDto {
     private int stock;
     private String name;
     private BigDecimal price;
-    private Long Id;
+    private Long id;
     private Long restaurantId;
 
     public int getStock() {
@@ -26,11 +26,11 @@ public class MenuRespDto {
     }
 
     public Long getId() {
-        return Id;
+        return id;
     }
 
     public void setId(Long id) {
-        Id = id;
+        this.id = id;
     }
 
     public Long getRestaurantId() {

@@ -45,7 +45,7 @@ public class RestaurantController {
 
     @DeleteMapping("/{id}")
     public String delete(@PathVariable Long id,Authentication authentication){
-        restaurantService.deleting(id,authentication);
+        restaurantService.delete(id,authentication);
         return "done";
     }
 }

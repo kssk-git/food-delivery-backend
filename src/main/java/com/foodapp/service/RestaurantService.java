@@ -10,6 +10,8 @@ import com.foodapp.mapper.RestaurantMapper;
 import com.foodapp.repository.RestaurantRepository;
 import com.foodapp.repository.UserRepository;
 import com.foodapp.security.OwnershipChecker;
+import com.foodapp.exception.BadRequestException;
+import java.util.List;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -50,6 +52,9 @@ public class RestaurantService {
 
     public PageRespDto<RestaurantRespDto> getAll(String city, int page, int size, String sortBy) {
         int safeSize = Math.min(Math.max(size, 1), 50);
+        if (!List.of("id", "name", "city").contains(sortBy)) {
+            throw new BadRequestException("sortBy must be id, name or city");
+        }
         Pageable pageable = PageRequest.of(Math.max(page, 0), safeSize, Sort.by(sortBy));
 
         Page<Restaurant> result = (city == null || city.isBlank())
@@ -73,9 +78,9 @@ public class RestaurantService {
          return mapper.mapToDto(repository.save(existing));
     }
 
-public void deleting(Long id,Authentication auth){
+public void delete(Long id,Authentication auth){
         Restaurant existing = repository.findById(id)
-                .orElseThrow(()-> new ResourceNotFoundException("User not found"));
+                .orElseThrow(()-> new ResourceNotFoundException("Restaurant not found"));
          ownershipChecker.check(existing,auth);
         repository.deleteById(id);
 }

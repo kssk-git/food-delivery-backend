@@ -49,16 +49,12 @@ public class MenuService {
         repository.delete(existing);
     }
 
-    public MenuRespDto getRestaurant(Long id){
-        Menu response = repository.findById(id).orElseThrow(() -> new ResourceNotFoundException("resource not found"));
-        return mapper.mapToDto(response);
-    }
 
     public List<MenuRespDto> getAll(Long restaurantId){
      if(!restaurantRepository.existsById(restaurantId)){
          throw new ResourceNotFoundException("Restaurant not found:"+restaurantId);
      }
-        return repository.findAll().stream()
+        return repository.findByRestaurantId(restaurantId).stream()
                 .map(mapper::mapToDto)
                 .toList();
 

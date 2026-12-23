@@ -4,7 +4,7 @@ A REST API for a food delivery app, built with Spring Boot. Restaurant owners ma
 
 ## Tech Stack
 
-Java 21, Spring Boot, Spring Data JPA (Hibernate), Spring Security, JWT (jjwt), BCrypt, H2 (in-memory database), Swagger/OpenAPI (springdoc), JUnit 5, Mockito, Maven, Docker
+Java 21, Spring Boot, Spring Data JPA (Hibernate), Spring Security, JWT (jjwt), BCrypt, Swagger/OpenAPI (springdoc), JUnit 5, Mockito, Maven, Docker,H2 (default), MySQL (with Docker Compose)
 
 ## Features
 
@@ -50,7 +50,6 @@ Generate a strong secret with:
 openssl rand -base64 48
 ```
 
-Never commit your secret to GitHub.
 
 ## How to Run
 
@@ -76,9 +75,26 @@ $env:JWT_SECRET="replace-with-a-long-random-string-32-chars-min"
 
 4. Open Swagger UI: http://localhost:8080/swagger-ui/index.html
 
-### Option 2: With Docker
+
+### Option 2: With Docker Compose (app + MySQL)
+
+1. Start Docker Desktop.
+2. Create a `.env` file in the project folder:
+
+```
+DB_PASSWORD=choose-a-password
+JWT_SECRET=a-long-random-string-32-chars-min
+```
+
+3. Run `docker compose up --build`
+4. Open Swagger UI: http://localhost:8080/swagger-ui/index.html
+5. To stop, press Ctrl+C, then run `docker compose down`
+
+
+### Option 3: With Docker only
 
 1. Install Docker.
+
 2. Start Docker (on Windows, open Docker Desktop), then build the image:
 
 ```bash

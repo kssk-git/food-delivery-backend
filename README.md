@@ -2,9 +2,16 @@
 
 A REST API for a food delivery app, built with Spring Boot. Restaurant owners manage restaurants and menus, customers place orders, and access is protected with JWT authentication and role-based authorization.
 
+
+**Live demo:** [Swagger UI](https://food-delivery-backend-17fw.onrender.com/swagger-ui/index.html)
+
+
+*Hosted on a free plan: the first load may take a minute, and data resets when the app restarts.*
+
+
 ## Tech Stack
 
-Java 21, Spring Boot, Spring Data JPA (Hibernate), Spring Security, JWT (jjwt), BCrypt, Swagger/OpenAPI (springdoc), JUnit 5, Mockito, Maven, Docker,H2 (default), MySQL (with Docker Compose)
+Java 21, Spring Boot, Spring Data JPA (Hibernate), Spring Security, JWT (jjwt), BCrypt, H2 (default), MySQL (with Docker Compose), Swagger/OpenAPI (springdoc), JUnit 5, Mockito, Maven, Docker
 
 ## Features
 
@@ -150,7 +157,7 @@ Registering as `ADMIN` is blocked on purpose. The app does not create an admin a
 ## API Endpoints
 
 | Method | URL | Access |
-|--------|-----|--------|
+|--------|-----|-------|
 | POST | `/api/auth/register` | Public |
 | POST | `/api/auth/login` | Public (returns a JWT) |
 | GET | `/api/restaurants?city=&page=&size=&sortBy=` | Public |
@@ -160,7 +167,7 @@ Registering as `ADMIN` is blocked on purpose. The app does not create an admin a
 | GET | `/api/restaurants/{id}/menu` | Public |
 | POST | `/api/restaurants/{id}/menu` | That restaurant's owner, Admin |
 | PUT, DELETE | `/api/restaurants/{id}/menu/{menuId}` | That restaurant's owner, Admin |
-| POST | `/api/orders` | Logged-in user |
+| POST | `/api/orders` | Customer |
 | GET | `/api/orders/my` | Logged-in user |
 | PATCH | `/api/orders/{id}/cancel` | The customer who placed it (only while `PLACED`) |
 | PATCH | `/api/orders/{id}/status` | That restaurant's owner, Admin |
